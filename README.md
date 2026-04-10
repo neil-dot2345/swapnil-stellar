@@ -9,7 +9,7 @@ This project includes:
 
 ## Live Contract
 
-- Stellar Expert (Testnet): [CAE6YOLXQQUQXQOXRAUAKFKWIDXCO3H2MOPEFU5JHMHGRKU76OI43NX3](https://stellar.expert/explorer/testnet/contract/CAE6YOLXQQUQXQOXRAUAKFKWIDXCO3H2MOPEFU5JHMHGRKU76OI43NX3)
+- Stellar Expert (Testnet): [https://stellar.expert/explorer/testnet/contract/CAE6YOLXQQUQXQOXRAUAKFKWIDXCO3H2MOPEFU5JHMHGRKU76OI43NX3](https://stellar.expert/explorer/testnet/contract/CAE6YOLXQQUQXQOXRAUAKFKWIDXCO3H2MOPEFU5JHMHGRKU76OI43NX3)
 
 ## Screenshots
 
