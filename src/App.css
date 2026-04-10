@@ -61,6 +61,172 @@ body {
   animation: fade-in-up 0.5s ease;
 }
 
+.wallet-status-bar {
+  margin-bottom: 14px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #f8fcfb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.wallet-status-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wallet-addr {
+  color: #274245;
+  font: 600 0.87rem/1.2 var(--font-mono);
+}
+
+.connected-badge,
+.open-badge {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.connected-badge {
+  background: #dcf8ea;
+  color: #107753;
+}
+
+.open-badge {
+  background: #edf4ff;
+  color: #26487a;
+}
+
+.wallet-status-bar > button,
+.actions > button,
+.query-row > button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px 13px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--brand) 0%, #0f6f76 100%);
+  font: 600 0.89rem/1 var(--font-body);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 9px 18px rgba(11, 139, 123, 0.22);
+}
+
+.wallet-status-bar > button:hover:not(:disabled),
+.actions > button:hover:not(:disabled),
+.query-row > button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.hero-icon,
+.card-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 7px;
+  border-radius: 10px;
+  border: 1px solid #cde3db;
+  background: #eff9f6;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group textarea {
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--input-radius);
+  padding: 11px 12px;
+  font: 500 0.95rem/1.35 var(--font-body);
+  color: var(--ink-strong);
+  background: #fff;
+  resize: vertical;
+}
+
+.priority-labels {
+  margin-top: 8px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.priority-label {
+  border-radius: 999px;
+  border: 1px solid #d5e2de;
+  color: #577176;
+  background: #f8fcfb;
+  padding: 4px 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.priority-label.active {
+  color: #0b5f56;
+  background: #def5ef;
+  border-color: #ace1d6;
+}
+
+.btn-secondary,
+.btn-reopen,
+.btn-ghost {
+  color: var(--ink-strong) !important;
+  border-color: #c6d9d3 !important;
+  background: #fff !important;
+  box-shadow: none !important;
+}
+
+.btn-close-ticket {
+  background: linear-gradient(160deg, #c34f45 0%, #a93d34 100%) !important;
+}
+
+.query-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.output-panel {
+  margin-top: 14px;
+  border-radius: var(--card-radius);
+  border: 1px solid #d5e2df;
+  background: #fcfffe;
+  padding: 15px;
+}
+
+.output-panel h2 {
+  margin: 0 0 8px;
+  font: 700 1rem/1.2 var(--font-display);
+}
+
+.output-panel pre {
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid #d5e5e1;
+  padding: 10px;
+  max-height: 260px;
+  overflow: auto;
+  background: #f4faf8;
+  font: 500 0.84rem/1.4 var(--font-mono);
+}
+
+.output-panel.success {
+  border-color: #bde3d4;
+  background: #f6fffb;
+}
+
+.output-panel.error {
+  border-color: #edc3b9;
+  background: #fff9f7;
+}
+
 .top-shell {
   display: grid;
   grid-template-columns: 1.5fr 1fr;

@@ -1,16 +1,143 @@
-# React + Vite
+# Stellar Soroban Issue Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack Stellar testnet dApp for creating, assigning, responding to, and resolving support tickets on-chain.
 
-Currently, two official plugins are available:
+This project includes:
+- A Rust Soroban smart contract for ticket lifecycle management.
+- A React + Vite frontend with a landing page and tracker dashboard.
+- Freighter wallet integration for authenticated write operations.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live Contract
 
-## React Compiler
+- Stellar Expert (Testnet): [CAE6YOLXQQUQXQOXRAUAKFKWIDXCO3H2MOPEFU5JHMHGRKU76OI43NX3](https://stellar.expert/explorer/testnet/contract/CAE6YOLXQQUQXQOXRAUAKFKWIDXCO3H2MOPEFU5JHMHGRKU76OI43NX3)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Screenshots
 
-## Expanding the ESLint configuration
+### 1. Landing Page
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+![Landing Page](public/LANDING_PAGE.jpeg)
+
+### 2. Contract on Stellar Expert
+
+![Contract Explorer](public/CONTRACT.jpeg)
+
+### 3. Main Tracker Dashboard
+
+![Main Page](public/MAIN_PAGE.jpeg)
+
+## Features
+
+- Create tickets with subject, description, category, and priority.
+- Assign tickets to an assignee using an authenticated admin address.
+- Add responses and move ticket state to in-progress.
+- Close and reopen tickets with access control checks.
+- Browse ticket data with read methods:
+	- get single ticket
+	- list ticket IDs
+	- get open ticket count
+- Modern landing page with redirect to the tracker dashboard.
+
+## Tech Stack
+
+- Frontend: React 19, Vite 8
+- Blockchain: Stellar Soroban (Testnet)
+- Wallet: Freighter API
+- SDK: @stellar/stellar-sdk
+- Contract: Rust + soroban-sdk
+
+## Project Structure
+
+```text
+.
+├── contract/
+│   ├── Cargo.toml
+│   └── contracts/
+│       └── hello-world/
+│           ├── Cargo.toml
+│           ├── Makefile
+│           └── src/
+│               ├── lib.rs
+│               └── test.rs
+├── lib/
+│   └── stellar.js
+├── public/
+│   ├── LANDING_PAGE.jpeg
+│   ├── CONTRACT.jpeg
+│   └── MAIN_PAGE.jpeg
+├── src/
+│   ├── App.jsx
+│   ├── MainPage.jsx
+│   ├── App.css
+│   └── Landing.css
+└── package.json
+```
+
+## Smart Contract Methods
+
+Implemented in contract/contracts/hello-world/src/lib.rs:
+
+- create_ticket(id, reporter, subject, description, category, priority)
+- assign_ticket(id, admin, assignee)
+- add_response(id, responder, message)
+- close_ticket(id, closer)
+- reopen_ticket(id, reporter)
+- get_ticket(id)
+- list_tickets()
+- get_open_count()
+
+## Frontend-Contract Integration
+
+The contract client lives in lib/stellar.js.
+
+Configured constants:
+- CONTRACT_ID: CAE6YOLXQQUQXQOXRAUAKFKWIDXCO3H2MOPEFU5JHMHGRKU76OI43NX3
+- RPC_URL: https://soroban-testnet.stellar.org
+- NETWORK_PASSPHRASE: Testnet
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- npm
+- Freighter wallet extension
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run development server
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite (typically http://localhost:5173).
+
+### Production build
+
+```bash
+npm run build
+```
+
+### Preview production build
+
+```bash
+npm run preview
+```
+
+## How to Use
+
+1. Open the landing page.
+2. Click Launch Main Dashboard.
+3. Connect Freighter wallet.
+4. Create a ticket.
+5. Manage and browse ticket data from the dashboard tabs.
+
+## Notes
+
+- Write calls require wallet authentication.
+- Read calls are simulated with a demo address.
+- This setup targets Stellar Testnet for development.
